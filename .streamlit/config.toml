@@ -1,0 +1,13 @@
+# Dua tema; Streamlit memilih otomatis sesuai pengaturan terang/gelap perangkat (pengguna tetap bisa mengganti di menu).
+[theme.light]
+primaryColor = "#1E7A44"   # kontras 5.3:1 terhadap putih
+
+[theme.dark]
+primaryColor = "#4CC37E"   # kontras >= 7:1 terhadap latar gelap
+
+[server]
+headless = true
+enableCORS = false
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,46 @@
+name: Build and deploy Soilmatch to Azure Web App - padistreamlit
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Smoke test
+        run: python -m pytest tests -q
+      - name: Zip artifact for deployment
+        run: zip -r release.zip . -x "venv/*" ".git/*" ".github/*" "tests/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-app
+          path: release.zip
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: Production
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-app
+      - name: Unzip artifact
+        run: unzip -q release.zip && rm release.zip
+      - name: Deploy to Azure Web App
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: padistreamlit
+          slot-name: Production
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_06F3B9EE7EB2464B886628B447CB96A3 }}

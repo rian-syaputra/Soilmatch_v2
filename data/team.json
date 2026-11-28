@@ -1,0 +1,40 @@
+{
+ "tim": [
+  {
+   "nama": "Nur Alif Ilyasa",
+   "kampus": "Universitas Negeri Yogyakarta",
+   "jurusan": "",
+   "peran": "Data Preparation & EDA",
+   "foto": "alif.png"
+  },
+  {
+   "nama": "Rian Syaputra",
+   "kampus": "Universitas Harkat Negeri-(dulunya Politeknik Harapan Bersama)",
+   "jurusan": "",
+   "peran": "Modelling & Evaluation",
+   "foto": "rian.png"
+  },
+  {
+   "nama": "Ryan Kevin Nurhakim",
+   "kampus": "Universitas Harkat Negeri-(dulunya Politeknik Harapan Bersama)",
+   "jurusan": "",
+   "peran": "Modelling & Evaluation",
+   "foto": "kevin.png"
+  },
+  {
+   "nama": "Wiroso",
+   "kampus": "Universitas Diponegoro",
+   "jurusan": "",
+   "peran": "Deployment & UI/UX",
+   "foto": "wiroso.png"
+  },
+  {
+   "nama": "Nanda Nafi'atul Khusna",
+   "kampus": "Universitas Negeri Malang",
+   "jurusan": "",
+   "peran": "Testing",
+   "foto": "nanda.png"
+  }
+ ],
+ "mentor": null
+}
